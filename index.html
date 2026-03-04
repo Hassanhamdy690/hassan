@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hassan Hamdy - موقع شخصي</title>
+<style>
+/* Reset & Fonts */
+* {margin:0; padding:0; box-sizing:border-box;}
+body {
+    font-family: 'Arial', sans-serif;
+    background: #F0F4F8;
+    color: #333;
+    scroll-behavior: smooth;
+}
+
+/* Header & Navbar */
+header {
+    position: sticky;
+    top:0;
+    background: linear-gradient(90deg,#1E3A8A,#3B82F6);
+    color:white;
+    padding:20px 0;
+    text-align:center;
+    z-index:1000;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+header h1{font-size:2em; margin-bottom:5px;}
+header p{margin-bottom:10px;}
+nav a{
+    margin:0 15px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    padding:8px 15px;
+    border-radius:6px;
+    transition:0.3s;
+}
+nav a:hover{background:rgba(255,255,255,0.2);}
+
+/* Sections */
+.section-card{
+    background:white;
+    max-width:750px;
+    margin:50px auto;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.1);
+    transition: transform 0.4s, box-shadow 0.4s, opacity 0.8s;
+    opacity:0;
+    transform:translateY(50px);
+}
+.section-card.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+h2{
+    color:#1E3A8A;
+    margin-bottom:15px;
+    font-size:1.8em;
+    border-bottom:2px solid #3B82F6;
+    display:inline-block;
+    padding-bottom:5px;
+}
+ul{list-style:square; padding-left:25px;}
+ul li{margin-bottom:8px;}
+
+/* Back to top button */
+#backToTop{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    padding:12px 18px;
+    border:none;
+    border-radius:50px;
+    background:#3B82F6;
+    color:white;
+    font-size:1.2em;
+    cursor:pointer;
+    display:none;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    transition:background 0.3s;
+}
+#backToTop:hover{background:#1E3A8A;}
+
+/* Responsive */
+@media(max-width:600px){
+    header h1{font-size:1.5em;}
+    nav a{margin:5px 8px; padding:6px 10px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <h1>حسن حمدي</h1>
+    <p>طالب علوم الحاسب</p>
+    <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#cv">السيرة الذاتية</a>
+        <a href="#contact">تواصل معي</a>
+    </nav>
+</header>
+
+<!-- Sections -->
+<section class="section-card" id="home">
+    <h2>مرحبًا!</h2>
+    <p>أهلاً بك في موقعي الشخصي! ستجد هنا معلومات عني، مهاراتي، وتعليمي.</p>
+</section>
+
+<section class="section-card" id="about">
+    <h2>نبذة عني</h2>
+    <p>أنا حسن حمدي، مهتم بالبرمجة وتطوير الويب وأسعى لتعلم كل جديد في علوم الحاسب.</p>
+</section>
+
+<section class="section-card" id="cv">
+    <h2>المهارات</h2>
+    <ul>
+        <li>HTML & CSS</li>
+        <li>JavaScript & DOM</li>
+        <li>Python (أساسي)</li>
+        <li>Git & GitHub</li>
+    </ul>
+    <h2>التعليم</h2>
+    <p>كلية علوم الحاسب – الفرقة ...</p>
+</section>
+
+<section class="section-card" id="contact">
+    <h2>تواصل معي</h2>
+    <p>📧 Email: hassan@example.com</p>
+    <p>📱 Phone: 01068377369</p>
+</section>
+
+<!-- Back to top -->
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'});">⬆ الأعلى</button>
+
+<script>
+// Back to top button
+const backBtn=document.getElementById('backToTop');
+window.addEventListener('scroll',()=>{backBtn.style.display=(window.scrollY>200)?'block':'none';});
+
+// Fade-in sections
+const sections=document.querySelectorAll('.section-card');
+const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting) entry.target.classList.add('visible');
+    });
+},{threshold:0.2});
+sections.forEach(sec=>observer.observe(sec));
+</script>
+
+</body>
+</html>
